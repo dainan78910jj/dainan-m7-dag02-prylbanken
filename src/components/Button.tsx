@@ -12,10 +12,18 @@ type ButtonProps = {
   disabled?: boolean;
 };
 
-export default function Button({ children, variant = "primar", disabled = false }: ButtonProps) {
-  void styles;
-  void children;
-  void variant;
-  void disabled;
-  return <div>Button kommer här</div>;
+export default function Button({
+  children,
+  variant = "primar",
+  disabled = false,
+}: ButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`${styles.knapp} ${styles[variant]}`}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
 }
